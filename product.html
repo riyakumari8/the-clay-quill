@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="product-page-title">Product Detail | The Clay & Quill</title>
+    <meta name="description" content="View details for a handcrafted clay piece or mini painting. Select variants and add to cart.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>.logo-text { font-family: 'Sacramento', cursive; }</style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Specific CSS for Product Detail Page */
+        .magnifier-container {
+            position: relative;
+            overflow: hidden;
+            cursor: zoom-in;
+            border: 1px solid var(--color-soft-beige);
+        }
+        .magnifier-target {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.3s ease-out;
+        }
+        /* Hidden lightbox placeholder - using Bootstrap's modal for the full image */
+        #product-lightbox .modal-body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #product-lightbox img {
+            max-width: 100%;
+            max-height: 90vh;
+        }
+    </style>
+</head>
+<body data-theme="matte-beige" class="d-flex flex-column min-vh-100">
+    
+    <header class="sticky-top shadow-sm" role="banner">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container-fluid container-xl">
+                <a class="navbar-brand logo-text fs-2" href="index.html">The Clay & Quill</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="custom.html">Custom Order</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blog.html">Tutorials</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-sm btn-primary text-white px-3 ms-2" href="cart.html" aria-label="View shopping cart">
+                                <i class="bi bi-bag-fill me-1"></i> Cart (<span id="cart-count">0</span>)
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="wishlist.html" aria-label="View wishlist">
+                                <i class="bi bi-heart-fill"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main role="main" class="flex-grow-1 py-5">
+        <div class="container container-xl">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="shop.html">Shop</a></li>
+                    <li class="breadcrumb-item active" aria-current="page" id="breadcrumb-name">Loading...</li>
+                </ol>
+            </nav>
+
+            <div id="product-detail-container" class="row g-5">
+                <div class="col-lg-6">
+                    <div class="magnifier-container mb-3 shadow-sm rounded">
+                        <img id="main-product-image" 
+                             src="data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22600%22%20height%3D%22600%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20600%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22%23e6e0d8%22%3E%3C%2Frect%3E%3Ctext%20x%3D%22200%22%20y%3D%22315%22%20style%3D%22fill%3A%235c4a4a%3Bfont-size%3A30pt%3Bfont-family%3AMontserrat%22%3ELoading Image...%3C%2Ftext%3E%3C/svg%3E" 
+                             alt="Main product view" 
+                             class="img-fluid magnifier-target rounded lazy-load" 
+                             data-bs-toggle="modal" 
+                             data-bs-target="#product-lightbox"
+                             loading="eager"
+                             width="600" height="600">
+                    </div>
+                    
+                    <div id="thumbnail-gallery" class="row row-cols-4 g-2">
+                        </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <h1 id="product-name" class="display-6 fw-bold text-muted-brown">Product Name</h1>
+                    <p class="text-muted small mb-3" id="product-category">Category</p>
+                    
+                    <div class="mb-3 d-flex align-items-center">
+                        <div id="product-rating" class="text-warning">
+                            <i class="bi bi-star-fill"></i> 5.0
+                        </div>
+                        <a href="#reviews" class="text-muted ms-3 small text-decoration-none">(Read 3 Reviews)</a>
+                    </div>
+
+                    <h2 id="product-price" class="fw-bolder fs-1 mb-4">$0.00</h2>
+
+                    <p class="mb-1 small">
+                        <span class="text-muted">SKU:</span> <span id="product-sku" class="fw-bold text-muted-brown">CQ-XXX-000</span>
+                    </p>
+                    <p class="mb-3 small">
+                        <span class="fw-bold" id="stock-status" data-stock="0">Out of Stock</span>
+                    </p>
+
+                    <p id="product-description" class="lead opacity-75 mb-4">A short, poetic description of the handcrafted item.</p>
+
+                    <form id="product-form" class="mb-4">
+                        <div id="variant-options">
+                            </div>
+
+                        <div class="d-flex align-items-center mb-4">
+                            <label for="quantity-input" class="form-label mb-0 me-3 fw-bold">Quantity:</label>
+                            <input type="number" id="quantity-input" class="form-control form-control-sm" value="1" min="1" max="99" style="width: 80px;" aria-label="Quantity">
+                        </div>
+
+                        <div class="d-flex flex-column flex-md-row gap-3">
+                            <button type="submit" id="add-to-cart-btn" class="btn btn-primary btn-lg custom-cta-btn flex-fill" disabled>
+                                <i class="bi bi-bag-plus me-2"></i> Add to Cart
+                            </button>
+                            <button type="button" id="toggle-wishlist-btn" class="btn btn-outline-danger btn-lg flex-fill">
+                                <i class="bi bi-heart-fill me-2"></i> <span id="wishlist-text">Add to Wishlist</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+                    <p class="small text-muted">Packaged for joy. View our <a href="policies.html#shipping">shipping and returns policies.</a></p>
+                </div>
+            </div>
+
+            <section id="reviews" class="py-5" role="region" aria-label="Customer Reviews">
+                <h3 class="fw-bold mb-4 text-muted-brown">Customer Impressions</h3>
+                <div id="reviews-list" class="row g-4">
+                    <p id="reviews-placeholder" class="text-muted">No reviews yet. Be the first to share your impression!</p>
+                </div>
+                <h4 class="mt-5 mb-3 fw-bold">Share Your Experience</h4>
+                <form id="review-form" class="p-4 rounded border">
+                    <div class="mb-3"><label for="reviewer-name" class="form-label">Name</label><input type="text" id="reviewer-name" class="form-control" required></div>
+                    <div class="mb-3"><label for="review-rating" class="form-label">Rating</label><select id="review-rating" class="form-select" required><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option></select></div>
+                    <div class="mb-3"><label for="review-text" class="form-label">Review</label><textarea id="review-text" class="form-control" rows="3" required></textarea></div>
+                    <div class="mb-3"><label for="review-photo" class="form-label">Add a Photo (Optional)</label><input type="file" id="review-photo" class="form-control" accept="image/*"></div>
+                    <button type="submit" class="btn btn-dark">Submit Review</button>
+                    <div id="review-submit-message" class="mt-2 small" style="display: none;"></div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <div class="modal fade" id="product-lightbox" tabindex="-1" aria-labelledby="productLightboxLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="lightbox-image" src="" alt="Full size product image" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-auto py-5 border-top" role="contentinfo">
+        <div class="container container-xl">
+            <p class="text-center text-muted small">&copy; 2025 The Clay & Quill. Packaged for joy.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module" src="assets/js/data.js"></script>
+    <script type="module" src="assets/js/cart.js"></script>
+    <script type="module" src="assets/js/wishlist.js"></script>
+    <script type="module" src="assets/js/product.js"></script>
+    <script type="module" src="assets/js/main.js"></script> 
+
+</body>
+</html>

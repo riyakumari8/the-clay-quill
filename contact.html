@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Custom Quote | The Clay & Quill</title>
+    <meta name="description" content="Get in touch with the studio for general inquiries, support, or to request a detailed quote for a custom handcrafted order.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>.logo-text { font-family: 'Sacramento', cursive; }</style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-theme="matte-beige" class="d-flex flex-column min-vh-100">
+    
+    <header class="sticky-top shadow-sm" role="banner">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container-fluid container-xl">
+                <a class="navbar-brand logo-text fs-2" href="index.html">The Clay & Quill</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-sm btn-primary text-white px-3 ms-2" href="cart.html" aria-label="View shopping cart">
+                                <i class="bi bi-bag-fill me-1"></i> Cart (<span id="cart-count">0</span>)
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main role="main" class="flex-grow-1 py-5">
+        <div class="container container-md">
+            <h1 class="display-5 fw-bold mb-3 text-muted-brown text-center">A Quiet Inquiry</h1>
+            <p class="lead opacity-75 mb-5 text-center">Have a question about an order, a collaboration, or a completely custom vision? We're here to listen.</p>
+
+            <div class="row g-5">
+                <div class="col-lg-7">
+                    <form id="contact-form" class="p-4 rounded shadow-sm bg-soft-beige">
+                        <h4 class="fw-bold mb-4">Request a Custom Quote</h4>
+                        
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" required aria-label="Your full name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" required aria-label="Your email address">
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject / Inquiry Type</label>
+                            <select id="subject" class="form-select" required aria-label="Type of inquiry">
+                                <option value="" disabled selected>Select an option...</option>
+                                <option value="quote">Custom Quote Request</option>
+                                <option value="order-support">Existing Order Support</option>
+                                <option value="general">General Inquiry</option>
+                            </select>
+                        </div>
+                        
+                        <div class="quote-fields" id="quote-fields" style="display:none;">
+                            <hr>
+                            <h5 class="fw-bold mb-3 text-muted-brown">Custom Project Details</h5>
+                            <div class="mb-3">
+                                <label for="project-description" class="form-label">Project Description</label>
+                                <textarea class="form-control" id="project-description" rows="4" placeholder="Describe the size, color, and material preference for your custom craft."></textarea>
+                            </div>
+                            <div class="mb-4">
+                                <label for="file-upload" class="form-label">Reference Image Upload (Max 5MB)</label>
+                                <input type="file" class="form-control" id="file-upload" accept="image/*" aria-label="Upload a reference image">
+                                <p class="small text-muted mt-1">Upload sketches, images, or mood boards.</p>
+                                <div id="file-upload-status" class="small mt-1"></div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary custom-cta-btn w-100">
+                            Send Inquiry
+                        </button>
+                        
+                        <div id="form-message" class="mt-3 text-center small" style="min-height: 1.5em;"></div>
+                    </form>
+                </div>
+                
+                <div class="col-lg-5">
+                    <h4 class="fw-bold mb-3 text-muted-brown">Studio Details</h4>
+                    <p class="mb-4 opacity-75">
+                        We respond to all inquiries within 48 hours, Monday through Friday. Please note we are a solo operation focused on the craft.
+                    </p>
+                    
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <i class="bi bi-envelope-fill text-primary me-2"></i> 
+                            **Email:** <a href="mailto:hello@theclayandquill.com" class="text-dark">hello@theclayandquill.com</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-geo-alt-fill text-primary me-2"></i> 
+                            **Studio:** Private Artisan Nook (Online Only)
+                        </li>
+                        <li class="mb-3">
+                            <i class="bi bi-instagram text-primary me-2"></i> 
+                            **Social:** <a href="#" class="text-dark">@TheClayAndQuill</a>
+                        </li>
+                    </ul>
+                    
+                    <hr>
+                    <div class="small text-muted">
+                        <p>For urgent orders, please visit the <a href="custom.html">Custom Order Builder</a> for immediate design options.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+<div id="theme-switcher-stub" class="position-fixed top-0 end-0 m-3 z-3">
+    <button id="theme-toggle" class="btn btn-sm shadow-sm" aria-label="Toggle Matte Theme" title="Toggle Matte Theme">
+        <i class="bi bi-palette-fill"></i>
+    </button>
+</div>
+    <footer class="mt-auto py-5 border-top" role="contentinfo">
+        <div class="container container-xl">
+            <p class="text-center text-muted small">&copy; 2025 The Clay & Quill. Packaged for joy.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/contact.js"></script> 
+</body>
+</html>

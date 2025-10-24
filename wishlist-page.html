@@ -1,0 +1,144 @@
+import { PRODUCTS } from './data.js';
+import { getWishlist, getSaveForLater, toggleWishlist, toggleSaveForLater } from './wishlist.js';
+import { addToCart } from './cart.js';
+
+/**
+ * Creates a product card for the Wishlist/SFL pages.
+ * @param {Object} product - The product data object.
+ * @param {string} listType - 'wishlist' or 'sfl'.
+ * @returns {string} HTML string for the product card.
+ */
+function createSavedItemCard(product, listType) {
+    const isWishlist = listType === 'wishlist';
+    
+    // Determine the primary action button text/class
+    const primaryBtnText = isWishlist ? 'Move to Cart' : 'Add Back to Cart';
+    const primaryBtnClass = 'move-to-cart-btn';
+    
+    // Determine the secondary action (remove or move between lists)
+    const secondaryBtnText = isWishlist ? 'Remove' : 'Move to Wishlist';
+    const secondaryBtnClass = isWishlist ? 'remove-item-btn' : 'move-to-wishlist-btn';
+
+    return `
+    <div id="theme-switcher-stub" class="position-fixed top-0 end-0 m-3 z-3">
+    <button id="theme-toggle" class="btn btn-sm shadow-sm" aria-label="Toggle Matte Theme" title="Toggle Matte Theme">
+        <i class="bi bi-palette-fill"></i>
+    </button>
+</div>
+        <div class="col" data-product-id="${product.id}" data-list-type="${listType}">
+            <div class="card product-card h-100 shadow-sm">
+                <a href="product.html?id=${product.id}" class="text-decoration-none text-dark">
+                    <img src="${product.image_main}" class="card-img-top lazy-load" alt="${product.name}" loading="lazy" width="400" height="400">
+                </a>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-muted-brown">${product.name}</h5>
+                    <p class="card-text small mb-2">${product.category}</p>
+                    <p class="card-text fw-bold mt-auto fs-5">$${product.price.toFixed(2)}</p>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary btn-sm ${primaryBtnClass}" data-id="${product.id}" data-list="${listType}">
+                            <i class="bi bi-bag-fill me-1"></i> ${primaryBtnText}
+                        </button>
+                        <button class="btn btn-outline-dark btn-sm ${secondaryBtnClass}" data-id="${product.id}" data-list="${listType}">
+                            <i class="bi bi-x-circle me-1"></i> ${secondaryBtnText}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+/**
+ * Renders the contents of a specified list ('wishlist' or 'sfl').
+ * @param {string} listType - 'wishlist' or 'sfl'.
+ * @param {Array<string>} listIds - Array of product IDs.
+ * @param {HTMLElement} gridEl - The DOM element to render into.
+ */
+function renderList(listType, listIds, gridEl) {
+    if (!gridEl) return;
+    
+    // Filter products from the main PRODUCTS array
+    const items = listIds.map(id => PRODUCTS.find(p => p.id === id)).filter(p => p);
+
+    if (items.length === 0) {
+        gridEl.innerHTML = `<div class="col-12"><p class="text-muted text-center p-5 border rounded">Your ${listType.replace('sfl', 'save-for-later')} is quiet.</p></div>`;
+        return;
+    }
+
+    gridEl.innerHTML = items.map(item => createSavedItemCard(item, listType)).join('');
+}
+
+/**
+ * Main function to load and render both lists.
+ */
+function initWishlistPage() {
+    const wishlistIds = getWishlist();
+    const sflIds = getSaveForLater();
+
+    document.getElementById('wishlist-count').textContent = wishlistIds.length;
+    document.getElementById('sfl-count').textContent = sflIds.length;
+
+    renderList('wishlist', wishlistIds, document.getElementById('wishlist-grid'));
+    renderList('sfl', sflIds, document.getElementById('sfl-grid'));
+    
+    attachEventListeners();
+}
+
+/**
+ * Attaches all event listeners for buttons on the rendered cards.
+ */
+function attachEventListeners() {
+    
+    // --- Move to Cart Logic (Primary Action) ---
+    document.querySelectorAll('.move-to-cart-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const id = e.target.dataset.id;
+            const listType = e.target.dataset.list;
+
+            // 1. Add to Cart (using base product ID, no variant selection here)
+            addToCart(id, 1, ''); 
+            alert(`Moved ${PRODUCTS.find(p => p.id === id)?.name} to your cart!`);
+
+            // 2. Remove from current list
+            if (listType === 'wishlist') {
+                toggleWishlist(id);
+            } else if (listType === 'sfl') {
+                toggleSaveForLater(id);
+            }
+            
+            // 3. Re-render the page
+            initWishlistPage(); 
+            window.analytics.trackEvent('Wishlist', 'Move to Cart', id);
+        });
+    });
+    
+    // --- Remove Item Logic (Secondary Action - Wishlist) ---
+    document.querySelectorAll('.remove-item-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const id = e.target.dataset.id;
+            toggleWishlist(id);
+            alert('Item removed from wishlist.');
+            initWishlistPage();
+            window.analytics.trackEvent('Wishlist', 'Remove', id);
+        });
+    });
+
+    // --- Move to Wishlist Logic (Secondary Action - SFL) ---
+    document.querySelectorAll('.move-to-wishlist-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const id = e.target.dataset.id;
+            
+            // 1. Add to Wishlist
+            toggleWishlist(id); 
+            // 2. Remove from SFL
+            toggleSaveForLater(id); 
+
+            alert('Item moved from Save-for-Later to Wishlist.');
+            initWishlistPage();
+            window.analytics.trackEvent('SFL', 'Move to Wishlist', id);
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initWishlistPage);

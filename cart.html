@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart & Checkout | The Clay & Quill</title>
+    <meta name="description" content="Review your handmade items, apply a coupon, and proceed to our secure sandbox checkout.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>.logo-text { font-family: 'Sacramento', cursive; }</style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" media="print" href="assets/css/print.css">
+
+    <style>
+        /* Hide content that should not be printed */
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body data-theme="matte-beige" class="d-flex flex-column min-vh-100">
+    
+    <header class="sticky-top shadow-sm no-print" role="banner">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container-fluid container-xl">
+                <a class="navbar-brand logo-text fs-2" href="index.html">The Clay & Quill</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="custom.html">Custom Order</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-sm btn-primary text-white px-3 ms-2 active" href="cart.html" aria-label="View shopping cart">
+                                <i class="bi bi-bag-fill me-1"></i> Cart (<span id="cart-count">0</span>)
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main role="main" class="flex-grow-1 py-5">
+        <div class="container container-xl">
+            <h1 class="display-5 fw-bold mb-4 text-muted-brown no-print">Your Handcrafted Order</h1>
+            
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <section class="mb-5" role="region" aria-label="Shopping Cart Items">
+                        <h3 class="fw-bold mb-3 no-print">Items</h3>
+                        <div id="cart-items-container" class="table-responsive">
+                            <table class="table align-middle">
+                                <tbody id="cart-item-list">
+                                    <tr id="cart-empty-row">
+                                        <td colspan="5" class="text-center py-5 text-muted">Your cart is quiet. <a href="shop.html">Browse our collection.</a></td>
+                                    </tr>
+                                    </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    
+                    <form id="shipping-form" class="p-4 rounded shadow-sm bg-soft-beige">
+                        <h3 class="fw-bold mb-4 text-muted-brown">Shipping Details</h3>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="firstName" value="Arty" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" value="San" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" value="art@nook.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="address" class="form-label">Address</label>
+                                <input type="text" class="form-control" id="address" value="10 Clay Street" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label for="city" class="form-label">City</label>
+                                <input type="text" class="form-control" id="city" value="Potteryville" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="state" class="form-label">State/Region</label>
+                                <select class="form-select" id="state" required>
+                                    <option value="">Choose...</option>
+                                    <option selected>CA</option>
+                                    <option>NY</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="zip" class="form-label">Zip/Postal</label>
+                                <input type="text" class="form-control" id="zip" value="90210" required>
+                            </div>
+                        </div>
+
+                        <h4 class="fw-bold mt-5 mb-3 text-muted-brown">Shipping Options</h4>
+                        <div id="shipping-options" class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input shipping-radio" type="radio" name="shippingMethod" id="standardShipping" value="standard" data-cost="5.00" checked>
+                                <label class="form-check-label" for="standardShipping">
+                                    Standard Shipping (5-7 days) - $5.00
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input shipping-radio" type="radio" name="shippingMethod" id="expressShipping" value="express" data-cost="15.00">
+                                <label class="form-check-label" for="expressShipping">
+                                    Express (1-2 days) - $15.00
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="saveForLaterToggle">
+                            <label class="form-check-label" for="saveForLaterToggle">
+                                Save this address for later
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="p-4 rounded shadow-sm sticky-top" style="top: 8rem; background-color: var(--color-soft-beige);">
+                        <h3 class="fw-bold mb-3 text-muted-brown">Order Summary</h3>
+                        
+                        <div class="mb-4">
+                            <label for="coupon-code" class="form-label small fw-bold">Coupon Code</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="coupon-code" placeholder="CLAYLOVE">
+                                <button class="btn btn-outline-dark" type="button" id="apply-coupon-btn">Apply</button>
+                            </div>
+                            <small id="coupon-message" class="form-text mt-1 d-block text-muted-brown" style="min-height: 1.5em;"></small>
+                        </div>
+
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item d-flex justify-content-between align-items-center bg-soft-beige">
+                                Subtotal
+                                <span id="summary-subtotal">$0.00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center bg-soft-beige">
+                                Shipping (<span id="summary-shipping-method">Standard</span>)
+                                <span id="summary-shipping">$5.00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center bg-soft-beige">
+                                Discount (<span id="summary-coupon-code">None</span>)
+                                <span id="summary-discount" class="text-danger">-$0.00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center bg-soft-beige">
+                                Tax (Mock 7%)
+                                <span id="summary-tax">$0.00</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center fw-bold fs-5 bg-soft-beige">
+                                Order Total
+                                <span id="summary-total">$0.00</span>
+                            </li>
+                        </ul>
+
+                        <button type="button" id="pay-sandbox-btn" class="btn btn-primary btn-lg custom-cta-btn w-100" disabled>
+                            <i class="bi bi-credit-card-fill me-2"></i> Pay (Sandbox)
+                        </button>
+                        
+                        <div class="small mt-3 text-center text-muted">
+                            <p class="mb-1">Payment Integration Placeholder:</p>
+                            <p>Replace the button above with Stripe Checkout or Razorpay integration code.</p>
+                            <p>The total amount for the payment API call is: <span id="sandbox-total-amount" class="fw-bold">$0.00</span></p>
+                        </div>
+
+                        <div class="text-center mt-4 no-print">
+                            <button id="print-packing-slip-btn" class="btn btn-sm btn-outline-dark">
+                                <i class="bi bi-printer"></i> Print Packing Slip (Mock)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+<div id="theme-switcher-stub" class="position-fixed top-0 end-0 m-3 z-3">
+    <button id="theme-toggle" class="btn btn-sm shadow-sm" aria-label="Toggle Matte Theme" title="Toggle Matte Theme">
+        <i class="bi bi-palette-fill"></i>
+    </button>
+</div>
+    <footer class="mt-auto py-5 border-top no-print" role="contentinfo">
+        <div class="container container-xl">
+            <p class="text-center text-muted small">&copy; 2025 The Clay & Quill. Packaged for joy.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module" src="assets/js/data.js"></script>
+    <script type="module" src="assets/js/wishlist.js"></script>
+    <script type="module" src="assets/js/cart.js"></script> <script type="module" src="assets/js/main.js"></script> 
+
+</body>
+</html>

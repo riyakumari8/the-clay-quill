@@ -1,0 +1,29 @@
+/* =========================================================================
+   Admin Stylesheet (admin.css)
+   ========================================================================= */
+
+/* Use muted brown for the admin header for a distinct but subtle look */
+.bg-muted-brown {
+    background-color: var(--color-muted-brown) !important;
+}
+
+/* Override default Bootstrap primary for the Admin cards to match theme */
+.card.bg-primary {
+    background-color: var(--color-dusty-rose) !important;
+}
+.card.bg-success {
+    background-color: #6c757d !important; /* Muted gray for success */
+}
+
+/* Ensure tabs are responsive but readable */
+.list-group-item-action.active {
+    background-color: var(--color-muted-brown) !important;
+    border-color: var(--color-muted-brown) !important;
+    color: var(--color-off-white) !important;
+}
+
+.stock-input {
+    max-width: 80px;
+    display: inline-block;
+    text-align: center;
+}

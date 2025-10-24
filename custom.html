@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Order Builder | The Clay & Quill</title>
+    <meta name="description" content="Design your own custom clay keychain or mini tag with a live client-side preview. Choose text, color, and upload an image.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet"> <style>.logo-text { font-family: 'Sacramento', cursive; }</style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Specific CSS for Custom Builder */
+        #preview-area {
+            background-color: var(--color-soft-beige);
+            border-radius: 0.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 7rem; /* Stick below the fixed header */
+            padding: 1rem;
+        }
+        #custom-canvas {
+            display: block;
+            width: 100%;
+            border-radius: 0.3rem;
+        }
+        .color-picker-label {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #ccc;
+            transition: border-color 0.2s;
+            margin-right: 5px;
+        }
+        .color-picker-label.active {
+            border-color: var(--color-dusty-rose);
+            border-width: 3px;
+        }
+    </style>
+</head>
+<body data-theme="matte-beige" class="d-flex flex-column min-vh-100">
+    <div id="theme-switcher-stub" class="position-fixed top-0 end-0 m-3 z-3">
+    <button id="theme-toggle" class="btn btn-sm shadow-sm" aria-label="Toggle Matte Theme" title="Toggle Matte Theme">
+        <i class="bi bi-palette-fill"></i>
+    </button>
+</div>
+    <header class="sticky-top shadow-sm" role="banner">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container-fluid container-xl">
+                <a class="navbar-brand logo-text fs-2" href="index.html">The Clay & Quill</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="custom.html">Custom Order</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blog.html">Tutorials</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-sm btn-primary text-white px-3 ms-2" href="cart.html" aria-label="View shopping cart">
+                                <i class="bi bi-bag-fill me-1"></i> Cart (<span id="cart-count">0</span>)
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="wishlist.html" aria-label="View wishlist">
+                                <i class="bi bi-heart-fill"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main role="main" class="flex-grow-1 py-5">
+        <div class="container container-xl">
+            <h1 class="display-5 fw-bold mb-3 text-muted-brown">Craft Your Own</h1>
+            <p class="lead opacity-75 mb-5">Design a custom tag or mini painting. See your creation come to life in the preview before ordering.</p>
+
+            <div class="row g-5">
+                <div class="col-lg-7">
+                    <div id="preview-area">
+                        <h4 class="text-center text-muted mb-3">Live Preview (Matte Finish)</h4>
+                        <canvas id="custom-canvas" width="600" height="600" class="shadow-lg"></canvas>
+                    </div>
+                    <div class="alert alert-info small mt-4" role="alert">
+                        <i class="bi bi-info-circle-fill me-1"></i> Note: This is a client-side digital mock-up. Final product texture and color may vary slightly due to the handcrafted nature.
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <form id="custom-builder-form" class="p-4 rounded border bg-light-soft">
+                        <h3 class="fw-bold mb-4">Your Design Choices</h3>
+
+                        <div class="mb-4">
+                            <label for="custom-text" class="form-label fw-bold">Custom Text (Max 15 chars)</label>
+                            <input type="text" id="custom-text" class="form-control" maxlength="15" placeholder="Enter initials or a short word..." aria-label="Custom text for the product">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="text-size-range" class="form-label fw-bold">Text Size: <span id="text-size-output">36pt</span></label>
+                            <input type="range" id="text-size-range" class="form-range" min="20" max="60" value="36" step="2" aria-label="Text size selector">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold d-block">Text Color</label>
+                            <div id="color-picker-options" class="d-flex align-items-center">
+                                </div>
+                            <input type="hidden" id="selected-text-color" value="#5c4a4a"> </div>
+
+                        <hr>
+
+                        <div class="mb-4">
+                            <label for="image-upload" class="form-label fw-bold">Upload Graphic/Image (Optional)</label>
+                            <input type="file" id="image-upload" class="form-control" accept="image/*" aria-label="Upload image for custom design">
+                            <p class="small text-muted mt-1">PNGs with transparent backgrounds work best.</p>
+                            <img id="uploaded-image-preview" class="img-fluid rounded mt-2" style="max-height: 100px; display: none;" alt="Uploaded graphic preview">
+                        </div>
+
+                        <hr>
+                        
+                        <div class="mb-4">
+                            <label for="base-product" class="form-label fw-bold">Base Product:</label>
+                            <select id="base-product" class="form-select" aria-label="Select base product type">
+                                <option value="tag" data-base-price="15.00">Clay Initial Tag ($15.00)</option>
+                                <option value="mini-painting" data-base-price="25.00">Mini Custom Painting ($25.00)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="text-end mb-4">
+                            <p class="mb-0 small text-muted">Customization Fee: <span id="custom-fee">$0.00</span></p>
+                            <h4 class="fw-bolder">Total Price: <span id="final-price">$15.00</span></h4>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg custom-cta-btn w-100">
+                            <i class="bi bi-brush me-2"></i> Add Custom Order to Cart
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto py-5 border-top" role="contentinfo">
+        <div class="container container-xl">
+            <p class="text-center text-muted small">&copy; 2025 The Clay & Quill. Packaged for joy.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module" src="assets/js/data.js"></script>
+    <script type="module" src="assets/js/cart.js"></script>
+    <script type="module" src="assets/js/wishlist.js"></script>
+    <script type="module" src="assets/js/main.js"></script> 
+    <script type="module" src="assets/js/custom-builder.js"></script>
+
+</body>
+</html>

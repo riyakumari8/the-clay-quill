@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | The Clay & Quill</title>
+    <meta name="description" content="Explore our complete collection of handmade clay crafts, mini paintings, custom keychains, and artisan art supplies.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .logo-text { font-family: 'Sacramento', cursive; } /* Handwritten font placeholder */
+    </style>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-theme="matte-beige" class="d-flex flex-column min-vh-100">
+    <div id="theme-switcher-stub" class="position-fixed top-0 end-0 m-3 z-3">
+    <button id="theme-toggle" class="btn btn-sm shadow-sm" aria-label="Toggle Matte Theme" title="Toggle Matte Theme">
+        <i class="bi bi-palette-fill"></i>
+    </button>
+</div>
+    <header class="sticky-top shadow-sm" role="banner">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container-fluid container-xl">
+                <a class="navbar-brand logo-text fs-2" href="index.html">The Clay & Quill</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="custom.html">Custom Order</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blog.html">Tutorials</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-sm btn-primary text-white px-3 ms-2" href="cart.html" aria-label="View shopping cart">
+                                <i class="bi bi-bag-fill me-1"></i> Cart (<span id="cart-count">0</span>)
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="wishlist.html" aria-label="View wishlist">
+                                <i class="bi bi-heart-fill"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main role="main" class="flex-grow-1 py-5">
+        <div class="container container-xl">
+            <h1 class="display-5 fw-bold mb-4 text-muted-brown">The Full Collection</h1>
+            <p class="lead opacity-75 mb-5">Every piece handcrafted. Find your new treasure or the perfect artisan tool.</p>
+
+            <div class="row">
+                <div class="col-lg-3 d-none d-lg-block">
+                    <h4 class="fw-bold mb-3 text-muted-brown">Filter by Hand</h4>
+                    <div id="filter-controls" class="bg-soft-beige p-4 rounded shadow-sm">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Category</label>
+                            <div class="form-check">
+                                <input class="form-check-input filter-input" type="checkbox" value="Clay Crafts" id="cat-clay" data-filter="category">
+                                <label class="form-check-label" for="cat-clay">Clay Crafts</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input filter-input" type="checkbox" value="Mini Paintings" id="cat-paintings" data-filter="category">
+                                <label class="form-check-label" for="cat-paintings">Mini Paintings</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input filter-input" type="checkbox" value="Keychains" id="cat-keychains" data-filter="category">
+                                <label class="form-check-label" for="cat-keychains">Keychains</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input filter-input" type="checkbox" value="Art Supplies" id="cat-supplies" data-filter="category">
+                                <label class="form-check-label" for="cat-supplies">Art Supplies</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="price-range" class="form-label fw-bold">Price Range: $<span id="price-output">50</span></label>
+                            <input type="range" class="form-range filter-input" min="5" max="100" step="5" value="100" id="price-range" data-filter="price">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Material</label>
+                            <select id="material-select" class="form-select filter-input" data-filter="material">
+                                <option value="">Any Material</option>
+                                <option value="Polymer Clay">Polymer Clay</option>
+                                <option value="Oil Paint">Oil Paint</option>
+                                <option option value="Stoneware Clay">Stoneware Clay</option>
+                                <option value="Wood">Wood/Steel</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4 form-check form-switch">
+                            <input class="form-check-input filter-input" type="checkbox" id="custom-switch" data-filter="customizable">
+                            <label class="form-check-label fw-bold" for="custom-switch">Show Custom Only</label>
+                        </div>
+                        
+                        <button id="clear-filters" class="btn btn-sm btn-outline-dark w-100 mt-3">Clear Filters</button>
+                    </div>
+                </div>
+
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted small" id="product-count-display">Showing 0 products</span>
+                        
+                        <button class="btn btn-outline-dark d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasFilters" aria-controls="offcanvasFilters">
+                            <i class="bi bi-funnel"></i> Filters
+                        </button>
+
+                        <div class="d-flex align-items-center">
+                            <label for="sort-select" class="form-label mb-0 me-2 small d-none d-sm-block">Sort By:</label>
+                            <select id="sort-select" class="form-select form-select-sm" aria-label="Sort products by option">
+                                <option value="default">Default</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="name-asc">Name: A-Z</option>
+                                <option value="rating-desc">Rating: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="product-grid" class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+                        <div class="col"><div class="placeholder-card-loading"></div></div>
+                        <div class="col"><div class="placeholder-card-loading"></div></div>
+                        <div class="col"><div class="placeholder-card-loading"></div></div>
+                    </div>
+
+                    <div id="no-results" class="alert alert-secondary text-center mt-5" style="display: none;" role="alert">
+                        <i class="bi bi-x-circle-fill me-2"></i> No treasures found matching your filters. Try clearing some selections!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="offcanvas offcanvas-start bg-soft-beige" tabindex="-1" id="offcanvasFilters" aria-labelledby="offcanvasFiltersLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="offcanvasFiltersLabel">Filter Collection</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="filter-controls-mobile" class="p-2">
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Category</label>
+                    <div class="form-check"><input class="form-check-input filter-input" type="checkbox" value="Clay Crafts" id="m-cat-clay" data-filter="category"><label class="form-check-label" for="m-cat-clay">Clay Crafts</label></div>
+                    <div class="form-check"><input class="form-check-input filter-input" type="checkbox" value="Mini Paintings" id="m-cat-paintings" data-filter="category"><label class="form-check-label" for="m-cat-paintings">Mini Paintings</label></div>
+                    <div class="form-check"><input class="form-check-input filter-input" type="checkbox" value="Keychains" id="m-cat-keychains" data-filter="category"><label class="form-check-label" for="m-cat-keychains">Keychains</label></div>
+                    <div class="form-check"><input class="form-check-input filter-input" type="checkbox" value="Art Supplies" id="m-cat-supplies" data-filter="category"><label class="form-check-label" for="m-cat-supplies">Art Supplies</label></div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="m-price-range" class="form-label fw-bold">Price Range: $<span id="m-price-output">50</span></label>
+                    <input type="range" class="form-range filter-input" min="5" max="100" step="5" value="100" id="m-price-range" data-filter="price">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Material</label>
+                    <select id="m-material-select" class="form-select filter-input" data-filter="material">
+                        <option value="">Any Material</option>
+                        <option value="Polymer Clay">Polymer Clay</option>
+                        <option value="Oil Paint">Oil Paint</option>
+                        <option option value="Stoneware Clay">Stoneware Clay</option>
+                        <option value="Wood">Wood/Steel</option>
+                    </select>
+                </div>
+
+                <div class="mb-4 form-check form-switch">
+                    <input class="form-check-input filter-input" type="checkbox" id="m-custom-switch" data-filter="customizable">
+                    <label class="form-check-label fw-bold" for="m-custom-switch">Show Custom Only</label>
+                </div>
+
+                <button id="m-clear-filters" class="btn btn-sm btn-outline-dark w-100 mt-3">Clear Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-auto py-5 border-top" role="contentinfo">
+        <div class="container container-xl">
+            <p class="text-center text-muted small">&copy; 2025 The Clay & Quill. Packaged for joy.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module" src="assets/js/data.js"></script>
+    <script type="module" src="assets/js/cart.js"></script>
+    <script type="module" src="assets/js/wishlist.js"></script>
+    <script type="module" src="assets/js/shop.js"></script>
+    <script type="module" src="assets/js/main.js"></script> </body>
+</html>
